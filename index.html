@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>DotSwitch DIY CMO – Internal Explainer</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{
+      --brand-start:#10b981; /* emerald-500 */
+      --brand-end:#06b6d4;   /* cyan-500 */
+      --ink:#0b1220;
+    }
+    body{ color: var(--ink); }
+    /* Hero gradient */
+    .hero{ background: radial-gradient(1000px 300px at 50% -20%, rgba(79,70,229,.25), transparent), linear-gradient(135deg, #0f172a, #0b1220 60%, #000); color:#fff; }
+    .pill{ display:inline-flex; align-items:center; gap:.4rem; padding:.2rem .6rem; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.85); font-size:.75rem }
+    .text-gradient{ background:linear-gradient(90deg, #34d399, #22d3ee); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .card-soft{ background: rgba(255,255,255,.55); backdrop-filter: blur(6px); }
+    .brand-chip{ color:#065f46; font-weight:600 }
+    /* Microinteractions */
+    .fade-up{ opacity:0; transform:translateY(14px); transition: all .5s ease; }
+    .fade-up.show{ opacity:1; transform:translateY(0); }
+    .hover-rise{ transition: transform .2s ease, box-shadow .2s ease; }
+    .hover-rise:hover{ transform: translateY(-2px); box-shadow:0 .5rem 1.5rem rgba(0,0,0,.08); }
+    .badge-soft{ background: rgba(16,185,129,.12); color:#047857; }
+    .bg-brand{ background:linear-gradient(135deg, var(--brand-start), var(--brand-end)); color:#fff }
+    .icon-brand{ color: var(--brand-start); }
+    .icon-muted{ color:#94a3b8 }
+    .section-muted{ background:#f8fafc }
+    .checklist li{ margin-bottom:.4rem }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <span class="bg-brand d-inline-flex align-items-center justify-content-center rounded-3 p-2"><i data-lucide="brain" class="text-white" style="width:20px;height:20px"></i></span>
+        <span class="fw-semibold">DotSwitch DIY CMO</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto small gap-1">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#why">Why DIY CMO</a></li>
+          <li class="nav-item"><a class="nav-link" href="#modules">Modules</a></li>
+          <li class="nav-item"><a class="nav-link" href="#personas">Personas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#compare">Compare</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="home" class="hero py-5 py-md-6">
+    <div class="container py-4">
+      <div class="d-flex flex-wrap gap-2 mb-3 fade-up">
+        <span class="pill"><i data-lucide="sparkles" style="width:14px;height:14px"></i> AI CMO for D2C Founders</span>
+        <span class="pill"><i data-lucide="sparkles" style="width:14px;height:14px"></i> Strategy → Execution</span>
+        <span class="pill"><i data-lucide="sparkles" style="width:14px;height:14px"></i> Internal Explainer</span>
+      </div>
+      <h1 class="display-5 fw-semibold mb-3 fade-up" style="max-width: 900px;">
+        Make marketing <span class="text-gradient">truly DIY</span> — strategy you understand, actions you can take
+      </h1>
+      <p class="lead text-white-50 fade-up" style="max-width: 760px;">
+        This site explains the product experience: what each module does, and what a founder (or agency) can do at every step. No pitches — just how it works.
+      </p>
+
+      <div class="row row-cols-2 row-cols-md-4 g-3 mt-4 fade-up" id="icon-grid">
+        <!-- Feature chips -->
+        <div class="col">
+          <div class="card card-soft h-100 hover-rise">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-1"><i data-lucide="shield-check" class="icon-brand" style="width:18px;height:18px"></i><span class="text-uppercase small">Clarity-first</span></div>
+              <div class="fw-semibold">Founders feel in control</div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card card-soft h-100 hover-rise">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-1"><i data-lucide="bolt" class="icon-brand" style="width:18px;height:18px"></i><span class="text-uppercase small">1‑click helpers</span></div>
+              <div class="fw-semibold">From audit to action</div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card card-soft h-100 hover-rise">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-1"><i data-lucide="workflow" class="icon-brand" style="width:18px;height:18px"></i><span class="text-uppercase small">End‑to‑end</span></div>
+              <div class="fw-semibold">Organic + Paid</div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card card-soft h-100 hover-rise">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-1"><i data-lucide="store" class="icon-brand" style="width:18px;height:18px"></i><span class="text-uppercase small">Shopify‑native</span></div>
+              <div class="fw-semibold">Built for D2C</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Why section -->
+  <section id="why" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4 fade-up">
+        <h2 class="h1 fw-semibold">From black‑box anxiety to <span class="text-gradient">transparent growth</span></h2>
+        <p class="text-muted">DIY CMO = plain‑English audits, data‑backed plans, and guided execution. Built to teach the <em>why</em>, clarify the <em>what</em>, and help with the <em>how</em>.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4 fade-up">
+          <div class="card hover-rise h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-2"><i data-lucide="scroll-text" class="icon-brand"></i><span class="fw-semibold small">Plain‑English Audits</span></div>
+              <p class="text-muted mb-0">Website, SEO, and social checks with priority and context.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="card hover-rise h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-2"><i data-lucide="target" class="icon-brand"></i><span class="fw-semibold small">Data‑backed Plans</span></div>
+              <p class="text-muted mb-0">Personas, keywords, and channel picks tied to category signals.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="card hover-rise h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-2"><i data-lucide="settings-2" class="icon-brand"></i><span class="fw-semibold small">1‑Click Execution</span></div>
+              <p class="text-muted mb-0">Shopify & channel helpers to apply fixes and schedule actions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mt-3">
+        <div class="col-md-6 fade-up">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-1"><i data-lucide="users" class="icon-brand"></i><span class="fw-semibold small">Scenario</span></div>
+              <h5 class="card-title">Aisha’s launch → slump → clarity</h5>
+              <p class="text-muted">Traffic died by Day 7. DIY CMO flags missing GSC, weak metadata, irregular socials → outputs a 90‑day prioritized plan.</p>
+              <ul class="checklist">
+                <li>Immediate technical fixes (sitemap, speed, meta) with helpers.</li>
+                <li>Persona + keyword map (e.g., "Corporate Carrie", "leather laptop bag for women").</li>
+                <li>3/week content cadence + Reels prompts; benchmark vs peers.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 fade-up">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-1"><i data-lucide="bar-chart-3" class="icon-brand"></i><span class="fw-semibold small">Benefits</span></div>
+              <h5 class="card-title">Founder in control. Time & money saved.</h5>
+              <p class="text-muted">DIY where it’s smart, automate where it’s safe, hire only for craft.</p>
+              <div class="d-grid gap-2">
+                <div class="d-flex justify-content-between align-items-center border rounded p-2"><span>Transparency</span><span class="badge badge-soft">Data → decision trail</span></div>
+                <div class="d-flex justify-content-between align-items-center border rounded p-2"><span>Speed</span><span class="badge badge-soft">Audit in minutes</span></div>
+                <div class="d-flex justify-content-between align-items-center border rounded p-2"><span>Focus</span><span class="badge badge-soft">Prioritized fixes</span></div>
+                <div class="d-flex justify-content-between align-items-center border rounded p-2"><span>Learning</span><span class="badge badge-soft">Explains why each step</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phases -->
+  <section id="modules" class="section-muted py-5">
+    <div class="container">
+      <div class="text-center mb-3 fade-up">
+        <h2 class="h1 fw-semibold">Phase‑wise roadmap</h2>
+        <p class="text-muted">Each phase lists: <b>What the tool does</b> and <b>What you can do</b>.</p>
+      </div>
+      <div class="row row-cols-1 row-cols-md-5 g-3">
+        <!-- Phase cards -->
+        <div class="col fade-up">
+          <div class="card h-100 hover-rise">
+            <div class="card-body">
+              <div class="small text-success mb-1">Phase 1</div>
+              <h6 class="fw-semibold">Personas + Keywords</h6>
+              <div class="border rounded p-2 mb-2">
+                <div class="small text-success fw-semibold mb-1">What the tool does</div>
+                <ul class="mb-0 small text-muted">
+                  <li>Pulls store/social signals</li>
+                  <li>Groups 2–3 personas</li>
+                  <li>Maps high‑intent keywords</li>
+                </ul>
+              </div>
+              <div class="border rounded p-2">
+                <div class="small text-primary fw-semibold mb-1">What you can do</div>
+                <ul class="mb-0 small text-muted">
+                  <li>Approve/edit personas</li>
+                  <li>Pick focus keywords</li>
+                  <li>Export to brief & site map</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col fade-up">
+          <div class="card h-100 hover-rise">
+            <div class="card-body">
+              <div class="small text-success mb-1">Phase 2</div>
+              <h6 class="fw-semibold">Website Health</h6>
+              <div class="border rounded p-2 mb-2">
+                <div class="small text-success fw-semibold mb-1">What the tool does</div>
+                <ul class="mb-0 small text-muted">
+                  <li>GA/GSC & vitals scan</li>
+                  <li>Meta/schema gap finder</li>
+                  <li>UX blocker highlights</li>
+                </ul>
+              </div>
+              <div class="border rounded p-2">
+                <div class="small text-primary fw-semibold mb-1">What you can do</div>
+                <ul class="mb-0 small text-muted">
+                  <li>Generate metas</li>
+                  <li>Add schema</li>
+                  <li>Prioritize 3 UX fixes</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col fade-up">
+          <div class="card h-100 hover-rise">
+            <div class="card-body">
+              <div class="small text-success mb-1">Phase 3</div>
+              <h6 class="fw-semibold">Content & Social</h6>
+              <div class="border rounded p-2 mb-2">
+                <div class="small text-success fw-semibold mb-1">What the tool does</div>
+                <ul class="mb-0 small text-muted">
+                  <li>Topic clusters</li>
+                  <li>Draft blogs/emails</li>
+                  <li>Cadence benchmarks</li>
+                </ul>
+              </div>
+              <div class="border rounded p-2">
+                <div class="small text-primary fw-semibold mb-1">What you can do</div>
+                <ul class="mb-0 small text-muted">
+                  <li>Approve 30‑day calendar</li>
+                  <li>Publish 2 posts/week</li>
+                  <li>Schedule 3 Reels</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col fade-up">
+          <div class="card h-100 hover-rise">
+            <div class="card-body">
+              <div class="small text-success mb-1">Phase 4</div>
+              <h6 class="fw-semibold">GTM & PPC</h6>
+              <div class="border rounded p-2 mb-2">
+                <div class="small text-success fw-semibold mb-1">What the tool does</div>
+                <ul class="mb-0 small text-muted">
+                  <li>Launch checklists</li>
+                  <li>Channel mix & budgets</li>
+                  <li>ROAS/CPA explainers</li>
+                </ul>
+              </div>
+              <div class="border rounded p-2">
+                <div class="small text-primary fw-semibold mb-1">What you can do</div>
+                <ul class="mb-0 small text-muted">
+                  <li>Run a playbook</li>
+                  <li>Start retargeting</li>
+                  <li>Review guardrails</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col fade-up">
+          <div class="card h-100 hover-rise">
+            <div class="card-body">
+              <div class="small text-success mb-1">Phase 5</div>
+              <h6 class="fw-semibold">Integrations & Auto‑Ops</h6>
+              <div class="border rounded p-2 mb-2">
+                <div class="small text-success fw-semibold mb-1">What the tool does</div>
+                <ul class="mb-0 small text-muted">
+                  <li>Shopify/social/email hooks</li>
+                  <li>One‑click fixes</li>
+                  <li>Alerts & optimizations</li>
+                </ul>
+              </div>
+              <div class="border rounded p-2">
+                <div class="small text-primary fw-semibold mb-1">What you can do</div>
+                <ul class="mb-0 small text-muted">
+                  <li>Approve bulk fixes</li>
+                  <li>Auto‑schedule posts</li>
+                  <li>Set alert thresholds</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs: module depth -->
+      <ul class="nav nav-tabs mt-4" id="moduleTabs" role="tablist">
+        <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#p1" type="button" role="tab">AI Persona Research</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#p2" type="button" role="tab">AI Keyword Guru</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#p3" type="button" role="tab">Website Health Expert</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#p4" type="button" role="tab">Content Expert</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#p5" type="button" role="tab">Social Health</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#p6" type="button" role="tab">GTM Strategy</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#p7" type="button" role="tab">PPC Expert</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#p8" type="button" role="tab">Integrations & Auto‑Ops</button></li>
+      </ul>
+      <div class="tab-content border border-top-0 p-3 rounded-bottom">
+        <!-- helper template for list items -->
+        <div class="tab-pane fade show active" id="p1" role="tabpanel">
+          <ul class="row row-cols-1 row-cols-md-3 g-2 list-unstyled mb-0">
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Connect store/socials (optional)</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> 2–3 personas with motivations</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Export brief & tone guide</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="p2" role="tabpanel">
+          <ul class="row row-cols-1 row-cols-md-3 g-2 list-unstyled mb-0">
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> High‑intent terms</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Coverage check on site</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Create content clusters</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="p3" role="tabpanel">
+          <ul class="row row-cols-1 row-cols-md-3 g-2 list-unstyled mb-0">
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> GA/GSC + vitals scan</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Meta/schema generator</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Priority fix list</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="p4" role="tabpanel">
+          <ul class="row row-cols-1 row-cols-md-3 g-2 list-unstyled mb-0">
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Draft long/short‑form</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Inline SEO guidance</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> CTA & offer prompts</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="p5" role="tabpanel">
+          <ul class="row row-cols-1 row-cols-md-3 g-2 list-unstyled mb-0">
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Cadence & ER benchmarks</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Best times to post</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> UGC & Reels prompts</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="p6" role="tabpanel">
+          <ul class="row row-cols-1 row-cols-md-3 g-2 list-unstyled mb-0">
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Channel/budget templates</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Milestone calendar</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Asset checklist</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="p7" role="tabpanel">
+          <ul class="row row-cols-1 row-cols-md-3 g-2 list-unstyled mb-0">
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Goal‑based setups</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Plain‑English insights</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Budget guardrails</li>
+          </ul>
+        </div>
+        <div class="tab-pane fade" id="p8" role="tabpanel">
+          <ul class="row row-cols-1 row-cols-md-3 g-2 list-unstyled mb-0">
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Shopify/meta updates</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Post scheduling</li>
+            <li class="col d-flex gap-2 border rounded p-2"><i data-lucide="sparkles" class="icon-brand"></i> Alerts & auto‑tuning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personas -->
+  <section id="personas" class="py-5">
+    <div class="container">
+      <div class="text-center mb-3 fade-up">
+        <h2 class="h1 fw-semibold">Who we’re building for</h2>
+        <p class="text-muted">Two primaries: the solo D2C founder who wants clarity and control; and the boutique agency that wants speed and transparency.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 fade-up">
+          <div class="card h-100 hover-rise">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-2"><i data-lucide="store" class="icon-brand"></i><span class="fw-semibold small">Arjun / Aisha — The DIY Hustler</span></div>
+              <ul class="text-muted small mb-2">
+                <li>Tight budget, Shopify‑native</li>
+                <li>Overwhelmed by channels & jargon</li>
+                <li>Wants step‑by‑step + quick wins</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center border rounded p-2">
+                <span class="badge bg-white text-success border">Outcome</span>
+                <span class="small">From panic to a clean, prioritized 90‑day plan with built‑in help.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 fade-up">
+          <div class="card h-100 hover-rise">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-2"><i data-lucide="building-2" class="icon-brand"></i><span class="fw-semibold small">Priya — The Facilitator (Agency)</span></div>
+              <ul class="text-muted small mb-2">
+                <li>Time‑poor audits</li>
+                <li>Expectation alignment issues</li>
+                <li>Needs leverage to scale</li>
+              </ul>
+              <div class="d-flex justify-content-between align-items-center border rounded p-2">
+                <span class="badge bg-white text-success border">Outcome</span>
+                <span class="small">AI‑assisted audits/briefs, client‑friendly transparency, higher‑value focus.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accordion KPIs -->
+      <div class="accordion mt-3 fade-up" id="kpiAcc">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="headingKpi">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#kpi" aria-expanded="true" aria-controls="kpi">
+              Example KPIs we improve
+            </button>
+          </h2>
+          <div id="kpi" class="accordion-collapse collapse show" data-bs-parent="#kpiAcc">
+            <div class="accordion-body">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h6 class="fw-semibold">Availability</h6>
+                      <p class="text-muted small">Right stock, right place (allocation)</p>
+                      <div class="bg-brand rounded text-center py-3 fw-semibold">+45–87%</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h6 class="fw-semibold">Accuracy</h6>
+                      <p class="text-muted small">Cleaner ops, fewer mistakes</p>
+                      <div class="bg-brand rounded text-center py-3 fw-semibold">99.997%</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <h6 class="fw-semibold">Costs</h6>
+                      <p class="text-muted small">Spend only where it moves the needle</p>
+                      <div class="bg-brand rounded text-center py-3 fw-semibold">↓22–25%</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section id="compare" class="section-muted py-5">
+    <div class="container">
+      <div class="text-center mb-3 fade-up">
+        <h2 class="h1 fw-semibold">How we stack up</h2>
+        <p class="text-muted">Context on adjacent tools — useful internally for positioning; not a pitch.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4 fade-up">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-1"><i data-lucide="compass" class="icon-brand"></i><span class="small fw-semibold">FounderPal</span></div>
+              <div class="row small">
+                <div class="col-6">
+                  <div class="fw-semibold text-success mb-1">Pros</div>
+                  <ul class="text-muted small ps-3 mb-2"><li>Fast plans</li></ul>
+                </div>
+                <div class="col-6">
+                  <div class="fw-semibold text-danger mb-1">Cons</div>
+                  <ul class="text-muted small ps-3 mb-0"><li>Generic outputs</li><li>No live data</li><li>No execution</li></ul>
+                </div>
+              </div>
+              <span class="badge bg-white text-success border mt-2">Brainstorm helper</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-1"><i data-lucide="workflow" class="icon-brand"></i><span class="small fw-semibold">Glowtify</span></div>
+              <div class="row small">
+                <div class="col-6">
+                  <div class="fw-semibold text-success mb-1">Pros</div>
+                  <ul class="text-muted small ps-3 mb-2"><li>Strategy → execution</li><li>Team workflows</li></ul>
+                </div>
+                <div class="col-6">
+                  <div class="fw-semibold text-danger mb-1">Cons</div>
+                  <ul class="text-muted small ps-3 mb-0"><li>Built for pros</li><li>Learning curve</li><li>Premium</li></ul>
+                </div>
+              </div>
+              <span class="badge bg-white text-success border mt-2">Pro‑grade suite</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center gap-2 text-success mb-1"><i data-lucide="brain" class="icon-brand"></i><span class="small fw-semibold">DotSwitch DIY CMO</span></div>
+              <div class="row small">
+                <div class="col-6">
+                  <div class="fw-semibold text-success mb-1">Pros</div>
+                  <ul class="text-muted small ps-3 mb-2"><li>Data‑aware audits</li><li>Plain‑English guidance</li><li>1‑click changes</li></ul>
+                </div>
+                <div class="col-6">
+                  <div class="fw-semibold text-danger mb-1">Cons</div>
+                  <ul class="text-muted small ps-3 mb-0"><li>Phased rollout</li></ul>
+                </div>
+              </div>
+              <span class="badge bg-white text-success border mt-2">Founder‑first</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-top py-4 bg-white">
+    <div class="container">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-6 d-flex align-items-center gap-2">
+          <span class="bg-brand d-inline-flex align-items-center justify-content-center rounded-3 p-2"><i data-lucide="brain" class="text-white" style="width:20px;height:20px"></i></span>
+          <span class="fw-semibold">DotSwitch DIY CMO</span>
+        </div>
+        <div class="col-md-3 small">
+          <div class="fw-semibold">Contact</div>
+          <div>hello@dotswitch.ai</div>
+          <div>alliances@dotswitch.ai</div>
+        </div>
+        <div class="col-md-3 small">
+          <div class="fw-semibold">Sections</div>
+          <ul class="list-unstyled mb-0">
+            <li><i data-lucide="chevron-right" class="icon-muted" style="width:16px;height:16px"></i> Home</li>
+            <li><i data-lucide="chevron-right" class="icon-muted" style="width:16px;height:16px"></i> Why</li>
+            <li><i data-lucide="chevron-right" class="icon-muted" style="width:16px;height:16px"></i> Modules</li>
+            <li><i data-lucide="chevron-right" class="icon-muted" style="width:16px;height:16px"></i> Personas</li>
+            <li><i data-lucide="chevron-right" class="icon-muted" style="width:16px;height:16px"></i> Compare</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Init lucide icons
+    lucide.createIcons();
+
+    // Microinteraction: reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+    }, { threshold:.08 });
+    document.querySelectorAll('.fade-up').forEach(el=> io.observe(el));
+  </script>
+</body>
+</html>
